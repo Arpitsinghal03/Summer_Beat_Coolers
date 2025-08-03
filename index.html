@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summer Beat - Premium Air Coolers</title>
+    <style>
+        :root {
+            --primary: #00A8E8;
+            --secondary: #003459;
+            --accent: #FF7E00;
+            --light: #F7F9FC;
+            --dark: #00171F;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--dark);
+            background-color: var(--light);
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .hero {
+            background: url('cooler-hero-bg.jpg') center/cover;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0 5rem;
+            color: white;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,40,85,0.7);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #e66d00;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin: 4rem 0 2rem;
+            font-size: 2.5rem;
+            color: var(--secondary);
+        }
+        
+        .products {
+            padding: 2rem 5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .product-image {
+            height: 650px;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+        
+        .product-features {
+            margin: 1rem 0;
+            color: #555;
+        }
+        
+        .product-features li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .enquire-btn {
+            display: block;
+            text-align: center;
+            margin-top: 1rem;
+            background-color: var(--primary);
+        }
+        
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            padding: 0.6rem 1.5rem;
+            background-color: white;
+            border: 1px solid var(--primary);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .category-btn.active, .category-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 3rem 5rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+            }
+            
+            nav ul li {
+                margin-left: 1rem;
+            }
+            
+            .hero {
+                padding: 0 2rem;
+                height: 60vh;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .products {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">SUMMER<span>BEAT</span></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Stay Cool This Summer</h1>
+            <p>Discover our premium collection of air coolers designed to keep your home comfortable even in the hottest weather. Energy-efficient, eco-friendly, and built to last.</p>
+            <a href="#products" class="btn">Explore Coolers</a>
+        </div>
+    </section>
+    
+        <!-- Updated Products Section - Includes All Coolers -->
+<section id="products">
+    <h2 class="section-title">Our Complete Cooler Collection</h2>
+    
+    <div class="categories">
+        <button class="category-btn active" data-category="all">All Coolers</button>
+        <button class="category-btn" data-category="12-inch">12" Models</button>
+        <button class="category-btn" data-category="16-inch">16" Models</button>
+        <button class="category-btn" data-category="tower">Tower Coolers</button>
+        <button class="category-btn" data-category="commercial">Commercial</button>
+        <button class="category-btn" data-category="premium">Premium</button>
+    </div>
+    
+    <div class="products">
+        <!-- Marvel 35 -->
+        <div class="product-card" data-category="12-inch">
+            <div class="product-image">
+                <img src="/assets/marvel35.jpg" alt="MARVEL35 Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">MARVEL</h3>
+                <ul class="product-features">
+                    <li>12" High Efficiency Cooler</li>
+                    <li>1" H/S Cooler Motor</li>
+                    <li>Ice Chamber With Honeycomb Pad</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Dhruv -->
+        <div class="product-card" data-category="12-inch">
+            <div class="product-image">
+                <img src="/assets/dhruv.jpg" alt="DHRUV Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">DHRUV</h3>
+                <ul class="product-features">
+                    <li>12" Premium Cooler</li>
+                    <li>1" H/S Cooler Motor</li>
+                    <li>With Honeycomb Pad</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Comet -->
+        <div class="product-card" data-category="12-inch">
+            <div class="product-image">
+                <img src="/assets/comet.jpg" alt="COMET Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">COMET</h3>
+                <ul class="product-features">
+                    <li>12" New Arrival</li>
+                    <li>1" H/S Cooler Motor</li>
+                    <li>Sleek Modern Design</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Atom -->
+        <div class="product-card" data-category="12-inch">
+            <div class="product-image">
+                <img src="/assets/atom.jpg" alt="ATOM Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">ATOM</h3>
+                <ul class="product-features">
+                    <li>12" Air Cooler</li>
+                    <li>With Auto-Swing and Ice Chamber</li>
+                    <li>1" H/S Cooler Motor</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Rio -->
+        <div class="product-card" data-category="12-inch">
+            <div class="product-image">
+                <img src="/assets/rio.jpg" alt="RIO Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">RIO</h3>
+                <ul class="product-features">
+                    <li>12" High Performance</li>
+                    <li>1" High Speed Cooler Motor</li>
+                    <li>Elegant Design</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Sonic -->
+        <div class="product-card" data-category="12-inch">
+            <div class="product-image">
+                <img src="/assets/sonic.jpg" alt="SONIC Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">SONIC</h3>
+                <ul class="product-features">
+                    <li>12" Ultra Quiet Operation</li>
+                    <li>1" H/S Cooler Motor</li>
+                    <li>Energy Efficient</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Dhruv Tower -->
+        <div class="product-card" data-category="12-inch">
+            <div class="product-image">
+                <img src="/assets/dhruv-tower.jpg" alt="DHRUV TOWER Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">DHRUV TOWER</h3>
+                <ul class="product-features">
+                    <li>12" Tower Cooler</li>
+                    <li>3-Speed Motor</li>
+                    <li>1" High Speed Cooler Motor</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Flite -->
+        <div class="product-card" data-category="16-inch">
+            <div class="product-image">
+                <img src="/assets/flite.jpg" alt="FLITE Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">FLITE</h3>
+                <ul class="product-features">
+                    <li>16" Compact Design</li>
+                    <li>Cooler Motor Fitting</li>
+                    <li>Ideal for Medium Spaces</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Sonet -->
+        <div class="product-card" data-category="16-inch">
+            <div class="product-image">
+                <img src="/assets/sonet.jpg" alt="SONET Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">SONET</h3>
+                <ul class="product-features">
+                    <li>16" Elegant Design</li>
+                    <li>Cooler Motor Fitting</li>
+                    <li>Perfect for Home Use</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Champion -->
+        <div class="product-card" data-category="16-inch">
+            <div class="product-image">
+                <img src="/assets/champion.jpg" alt="CHAMPION Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">CHAMPION</h3>
+                <ul class="product-features">
+                    <li>16" High Performance Cooler</li>
+                    <li>Flow Technology</li>
+                    <li>55 Liter Capacity</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Rapid -->
+        <div class="product-card" data-category="16-inch">
+            <div class="product-image">
+                <img src="/assets/rapid.jpg" alt="RAPID Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">RAPID</h3>
+                <ul class="product-features">
+                    <li>16" Quick Cooling</li>
+                    <li>Cooler Motor Fitting</li>
+                    <li>High Airflow Design</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Wrestler -->
+        <div class="product-card" data-category="16-inch">
+            <div class="product-image">
+                <img src="/assets/wrestler.jpg" alt="WRESTLER Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">WRESTLER</h3>
+                <ul class="product-features">
+                    <li>16" Powerful Cooling</li>
+                    <li>Cooler Motor Fitting</li>
+                    <li>Durable Construction</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Army Plus -->
+        <div class="product-card" data-category="16-inch">
+            <div class="product-image">
+                <img src="/assets/army-plus.jpg" alt="ARMY PLUS Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">ARMY PLUS</h3>
+                <ul class="product-features">
+                    <li>16" Elegant Design</li>
+                    <li>Perfect for Home & Office</li>
+                    <li>High Efficiency Motor</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Champion Plus -->
+        <div class="product-card" data-category="16-inch">
+            <div class="product-image">
+                <img src="/assets/champion-plus.jpg" alt="CHAMPION PLUS Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">CHAMPION PLUS</h3>
+                <ul class="product-features">
+                    <li>16" Premium Edition</li>
+                    <li>Enhanced Cooling Technology</li>
+                    <li>Cooler Motor Fitting</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Army A-4 -->
+        <div class="product-card" data-category="16-inch">
+            <div class="product-image">
+                <img src="/assets/army-a4.jpg" alt="ARMY A-4 Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">ARMY A-4</h3>
+                <ul class="product-features">
+                    <li>16" Advanced Model</li>
+                    <li>Cooler Motor Fitting</li>
+                    <li>Military Grade Durability</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- K-04 -->
+        <div class="product-card" data-category="16-inch">
+            <div class="product-image">
+                <img src="/assets/k-04.jpg" alt="K-04 Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">K-04</h3>
+                <ul class="product-features">
+                    <li>16" Executive Series</li>
+                    <li>1/10 Motor Fitting</li>
+                    <li>Premium Build Quality</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- K-03 -->
+        <div class="product-card" data-category="16-inch">
+            <div class="product-image">
+                <img src="/assets/k-03.jpg" alt="K-03 Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">K-03</h3>
+                <ul class="product-features">
+                    <li>16" Deluxe Model</li>
+                    <li>1/10 Motor Fitting</li>
+                    <li>Ultra Quiet Operation</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Windsor-->
+        <div class="product-card" data-category="16-inch">
+            <div class="product-image">
+                <img src="/assets/windsor.jpg" alt="WIND S Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">WINDSOR</h3>
+                <ul class="product-features">
+                    <li>16" New Arrival</li>
+                    <li>Cooler Motor Fitting</li>
+                    <li>Innovative Airflow Design</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Champion Protower -->
+        <div class="product-card" data-category="tower">
+            <div class="product-image">
+                <img src="/assets/champion-pro-tower.jpg" alt="CHAMPION PROTOWER Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">CHAMPION PRO TOWER</h3>
+                <ul class="product-features">
+                    <li>Tower Cooler</li>
+                    <li>1/10 Motor Fitting</li>
+                    <li>Professional Grade</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Elite Tower -->
+        <div class="product-card" data-category="tower">
+            <div class="product-image">
+                <img src="/assets/elite-tower.jpg" alt="ELITE TOWER Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">ELITE TOWER</h3>
+                <ul class="product-features">
+                    <li>18" Premium Tower</li>
+                    <li>1/10 Motor Fitting</li>
+                    <li>Sleek Modern Design</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Sensa Tower -->
+        <div class="product-card" data-category="tower">
+            <div class="product-image">
+                <img src="/assets/sensa-tower.jpg" alt="SENSA TOWER Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">SENSA TOWER</h3>
+                <ul class="product-features">
+                    <li>18" Tower Cooler</li>
+                    <li>1/10 Motor Fitting</li>
+                    <li>Premium Design</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Sensa XXL -->
+        <div class="product-card" data-category="tower">
+            <div class="product-image">
+                <img src="/assets/sensa-xxl.jpg" alt="SENSA XXL TOWER Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">SENSA XXL TOWER</h3>
+                <ul class="product-features">
+                    <li>20" Extra Large Tower</li>
+                    <li>This Year's Forecast</li>
+                    <li>1/10 Motor Fitting</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Army Royal -->
+        <div class="product-card" data-category="tower">
+            <div class="product-image">
+                <img src="/assets/army-royal.jpg" alt="ARMY ROYAL Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">ARMY ROYAL</h3>
+                <ul class="product-features">
+                    <li>18" Royal Edition</li>
+                    <li>1/10 Motor Fitting</li>
+                    <li>Luxury Design</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Swaraj Tower -->
+        <div class="product-card" data-category="tower">
+            <div class="product-image">
+                <img src="/assets/swaraj-tower.jpg" alt="SWARAJ TOWER Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">SWARAJ TOWER</h3>
+                <ul class="product-features">
+                    <li>20" Tower Cooler</li>
+                    <li>Powerful Cooling Performance</li>
+                    <li>1/10 Motor Fitting</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Sky Commercial -->
+        <div class="product-card" data-category="commercial">
+            <div class="product-image">
+                <img src="/assets/sky-commercial.png" alt="SKY COMMERCIAL Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">SKY COMMERCIAL</h3>
+                <ul class="product-features">
+                    <li>18" Commercial Grade</li>
+                    <li>Exhaust Motor Fitting</li>
+                    <li>Industrial Strength</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Thunder -->
+        <div class="product-card" data-category="commercial">
+            <div class="product-image">
+                <img src="/assets/thunder.jpg" alt="THUNDER Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">THUNDER</h3>
+                <ul class="product-features">
+                    <li>18" Commercial Cooler</li>
+                    <li>Exhaust Motor Fitting</li>
+                    <li>High Capacity Cooling</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Commercial with Trolley -->
+        <div class="product-card" data-category="commercial">
+            <div class="product-image">
+                <img src="/assets/commercial-with-trolley.jpg" alt="COMMERCIAL COOLER WITH TROLLEY">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">COMMERCIAL WITH TROLLEY</h3>
+                <ul class="product-features">
+                    <li>18" Industrial Cooler</li>
+                    <li>1/10 Motor Fitting</li>
+                    <li>Includes Mobility Trolley</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Thar -->
+        <div class="product-card" data-category="commercial">
+            <div class="product-image">
+                <img src="/assets/thar.jpg" alt="THAR Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">THAR</h3>
+                <ul class="product-features">
+                    <li>20" Premium Commercial</li>
+                    <li>Shell Motor Fitting</li>
+                    <li>Rugged Performance</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Beast -->
+        <div class="product-card" data-category="commercial">
+            <div class="product-image">
+                <img src="/assets/beast.jpg" alt="BEAST Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">BEAST</h3>
+                <ul class="product-features">
+                    <li>20" Beast Mode 24/7</li>
+                    <li>Shell Motor Fitting</li>
+                    <li>Maximum Cooling Power</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Boss -->
+        <div class="product-card" data-category="commercial">
+            <div class="product-image">
+                <img src="/assets/boss.jpg" alt="BOSS Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">BOSS</h3>
+                <ul class="product-features">
+                    <li>20" Best Ever Performance</li>
+                    <li>Shell Motor Fitting</li>
+                    <li>Ultimate Cooling Solution</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Mahabali -->
+        <div class="product-card" data-category="commercial">
+            <div class="product-image">
+                <img src="/assets/mahabali.jpg" alt="MAHABALI Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">MAHABALI</h3>
+                <ul class="product-features">
+                    <li>22" King of Coolers</li>
+                    <li>1/10 Motor Fitting</li>
+                    <li>Unmatched Performance</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Hulk -->
+        <div class="product-card" data-category="commercial">
+            <div class="product-image">
+                <img src="/assets/hulk.jpg" alt="HULK Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">HULK</h3>
+                <ul class="product-features">
+                    <li>26" Commercial Powerhouse</li>
+                    <li>H-Frame Motor Fitting</li>
+                    <li>Maximum Airflow</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+        
+        <!-- Tiger -->
+        <div class="product-card" data-category="commercial">
+            <div class="product-image">
+                <img src="/assets/tiger.jpg" alt="TIGER Cooler">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">TIGER</h3>
+                <ul class="product-features">
+                    <li>30" Industrial Cooler</li>
+                    <li>Shell Motor Fitting</li>
+                    <li>Ultimate Cooling Solution</li>
+                </ul>
+                <a href="#contact" class="btn enquire-btn">Enquire Now</a>
+            </div>
+        </div>
+    </div>
+</section>
+            
+    
+    </section>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Products</h3>
+                <ul>
+                    <li><a href="#">Residential Coolers</a></li>
+                    <li><a href="#">Commercial Coolers</a></li>
+                    <li><a href="#">Tower Coolers</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Our Technology</a></li>
+                    <li><a href="#">Certifications</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Warranty</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Connect With Us</h3>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Summer Beat Home Appliances. All Rights Reserved. | An ISO 9001 Certified Company</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Category filtering functionality
+        document.querySelectorAll('.category-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const category = button.dataset.category;
+                const products = document.querySelectorAll('.product-card');
+                
+                products.forEach(product => {
+                    if (category === 'all' || product.dataset.category === category) {
+                        product.style.display = 'block';
+                    } else {
+                        product.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
